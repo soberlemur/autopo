@@ -122,8 +122,8 @@
  * table
  */
 .table-view.translations-table {
-    -color-cell-bg-selected: -color-accent-1;
-    -color-cell-bg-selected-focused: -color-accent-1;
+    -color-cell-bg-selected: -color-accent-muted;
+    -color-cell-bg-selected-focused: -color-accent-muted;
 }
 
 .ai-tab {
