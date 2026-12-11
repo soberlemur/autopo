@@ -46,6 +46,7 @@ public class AnthropicAISettings extends GridPane {
         add(new Label(i18n().tr("Model:")), 0, 0);
         var modelCombo = new ComboBox<ComboItem<String>>();
         modelCombo.setId("anthropicAiModelCombo");
+        modelCombo.getItems().add(new ComboItem<>("claude-fable-5-2", "Claude Fable 5.2"));
         modelCombo.getItems().add(new ComboItem<>("claude-fable-5-1", "Claude Fable 5.1"));
         modelCombo.getItems().add(new ComboItem<>("claude-fable-5", "Claude Fable 5"));
         modelCombo.getItems().add(new ComboItem<>("claude-opus-5-5", "Claude Opus 5.5"));
@@ -57,7 +58,7 @@ public class AnthropicAISettings extends GridPane {
         modelCombo.getItems().add(new ComboItem<>("claude-sonnet-5-5", "Claude Sonnet 5.5"));
         modelCombo.getItems().add(new ComboItem<>("claude-sonnet-5", "Claude Sonnet 5"));
         modelCombo.getItems().add(new ComboItem<>("claude-sonnet-4-6", "Claude Sonnet 4.6"));
-        modelCombo.getItems().add(new ComboItem<>("claude-sonnet-4-5", "Claude Sonnet 4.5"));
+        modelCombo.getItems().add(new ComboItem<>("claude-haiku-5-5", "Claude Haiku 5.5"));
         modelCombo.getItems().add(new ComboItem<>("claude-haiku-4-5", "Claude Haiku 4.5"));
 
         modelCombo.setMaxWidth(Double.POSITIVE_INFINITY);

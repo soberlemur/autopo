@@ -33,13 +33,7 @@ import org.kordamp.ikonli.fluentui.FluentUiFilledAL;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.pdfsam.persistence.PreferencesRepository;
 
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_5;
 import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_5_1;
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_5_MINI;
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_5_NANO;
-import static dev.langchain4j.model.openai.OpenAiChatModelName.O1;
-import static dev.langchain4j.model.openai.OpenAiChatModelName.O3_MINI;
-import static dev.langchain4j.model.openai.OpenAiChatModelName.O4_MINI;
 import static java.util.Optional.ofNullable;
 import static ooo.autopo.ai.openai.OpenAiModelDescriptor.DEFAULT_OPENAI_URL;
 import static ooo.autopo.i18n.I18nContext.i18n;
@@ -58,9 +52,9 @@ public class OpenAISettings extends GridPane {
         var modelCombo = new ComboBox<String>();
         modelCombo.setEditable(true);
         modelCombo.setId("openAiModelCombo");
-        modelCombo.getItems().addAll("gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano",
-                                     GPT_5_1.toString(), GPT_5.toString(), GPT_5_MINI.toString(), GPT_5_NANO.toString(),
-                                     O4_MINI.toString(), O3_MINI.toString(), O1.toString()
+        modelCombo.getItems().addAll("gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna",
+                                     "gpt-5.6-sol", "gpt-5.6-terra", "gpt-5.6-luna", "gpt-5.5",
+                                     "gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano", GPT_5_1.toString()
         );
         modelCombo.setMaxWidth(Double.POSITIVE_INFINITY);
         modelCombo.valueProperty().subscribe((o, n) -> {

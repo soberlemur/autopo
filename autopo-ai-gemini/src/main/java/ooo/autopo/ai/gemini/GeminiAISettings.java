@@ -48,9 +48,11 @@ public class GeminiAISettings extends GridPane {
         modelCombo.setId("geminiAiModelCombo");
         modelCombo.getItems().add(new ComboItem<>("gemini-pro-latest", "Gemini Pro Latest"));
         modelCombo.getItems().add(new ComboItem<>("gemini-flash-latest", "Gemini Flash Latest"));
+        modelCombo.getItems().add(new ComboItem<>("gemini-4-carbon", "Gemini 4 Carbon"));
+        modelCombo.getItems().add(new ComboItem<>("gemini-4-neon", "Gemini 4 Neon"));
+        modelCombo.getItems().add(new ComboItem<>("gemini-4-hydrogen", "Gemini 4 Hydrogen"));
         modelCombo.getItems().add(new ComboItem<>("gemini-3.8-flash", "Gemini 3.8 Flash"));
         modelCombo.getItems().add(new ComboItem<>("gemini-3.6-flash", "Gemini 3.6 Flash"));
-        modelCombo.getItems().add(new ComboItem<>("gemini-3.5-flash", "Gemini 3.5 Flash"));
         modelCombo.getItems().add(new ComboItem<>("gemini-3.5-flash-lite", "Gemini 3.5 Flash Lite"));
         modelCombo.getItems().add(new ComboItem<>("gemini-3.1-flash-lite", "Gemini 3.1 Flash Lite"));
 
