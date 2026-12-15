@@ -22,7 +22,6 @@ jobs:
         with:
           java-version: '25'
           distribution: 'liberica'
-          java-package: 'jdk+fx'
           cache: 'maven'
       - name: Install gettext and xvfb on Ubuntu
         if: matrix.os == 'ubuntu-latest'

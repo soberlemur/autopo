@@ -27,6 +27,10 @@
                     <name>release</name>
                 </property>
             </activation>
+            <properties>
+                <!-- directory containing the JavaFX jmods linked into the bundled runtime -->
+                <javafx.jmods.path>${env.PATH_TO_FX_MODS}</javafx.jmods.path>
+            </properties>
             <build>
                 <plugins>
                     <plugin>
@@ -58,6 +62,8 @@
                                 <configuration>
                                     <executable>jlink</executable>
                                     <arguments>
+                                        <argument>--module-path</argument>
+                                        <argument>${javafx.jmods.path}</argument>
                                         <argument>--add-modules</argument>
                                         <argument>
                                             java.base,java.logging,java.naming,java.sql,java.desktop,java.xml,java.management,jdk.unsupported,java.prefs,javafx.controls,javafx.base,javafx.graphics,java.net.http,jdk.localedata
@@ -88,6 +94,8 @@
                                 <configuration>
                                     <outputDirectory>${project.build.directory}/assembled/lib</outputDirectory>
                                     <includeScope>runtime</includeScope>
+                                    <!-- JavaFX is linked into the bundled runtime from its jmods -->
+                                    <excludeGroupIds>org.openjfx</excludeGroupIds>
                                 </configuration>
                             </execution>
                         </executions>
@@ -188,20 +196,6 @@
                 <assembly.format>tar.gz</assembly.format>
             </properties>
         </profile>
-        <profile>
-            <id>ci-app</id>
-            <activation>
-                <property>
-                    <name>!env.CI</name>
-                </property>
-            </activation>
-            <dependencies>
-                <dependency>
-                    <groupId>org.openjfx</groupId>
-                    <artifactId>javafx-graphics</artifactId>
-                </dependency>
-            </dependencies>
-        </profile>
     </profiles>
 
     <build>
@@ -231,6 +225,10 @@
     </build>
 
     <dependencies>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>

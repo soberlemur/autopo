@@ -12,7 +12,15 @@ jobs:
   os_matrix:
     strategy:
       matrix:
-        os: [ macos-latest, ubuntu-latest, macos-15-intel, windows-latest ]
+        include:
+          - os: macos-latest
+            javafx-platform: osx-aarch64
+          - os: ubuntu-latest
+            javafx-platform: linux-x64
+          - os: macos-15-intel
+            javafx-platform: osx-x64
+          - os: windows-latest
+            javafx-platform: windows-x64
     runs-on: ${{ matrix.os }}
     name: build ${{ matrix.os }}
     steps:
@@ -31,8 +39,19 @@ jobs:
         with:
           java-version: '25'
           distribution: 'liberica'
-          java-package: 'jdk+fx'
           cache: ''
+
+      # JavaFX is linked into the bundled runtime from its jmods, in the same version as the Maven dependencies
+      - name: Download JavaFX jmods
+        shell: bash
+        env:
+          JAVAFX_PLATFORM: ${{ matrix.javafx-platform }}
+        run: |
+          version=$(mvn help:evaluate -Dexpression=javafx.version -q -DforceStdout --batch-mode)
+          curl -fsSL -o javafx-jmods.zip "https://download2.gluonhq.com/openjfx/${version}/openjfx-${version}_${JAVAFX_PLATFORM}_bin-jmods.zip"
+          unzip -q javafx-jmods.zip
+          echo "JAVAFX_VERSION=${version}" >> "$GITHUB_ENV"
+          echo "PATH_TO_FX_MODS=${GITHUB_WORKSPACE}/javafx-jmods-${version}" >> "$GITHUB_ENV"
 
       - name: Install gettext on Ubuntu
         if: matrix.os == 'ubuntu-latest'
@@ -58,6 +77,9 @@ jobs:
         env:
           PDFSAM_GPG_FINGERPRINT: ${{ secrets.GPG_SUB_FINGERPRINT }}
         run: mvn clean install -DskipTests -Drelease --batch-mode
+      - name: Verify bundled JavaFX version
+        shell: bash
+        run: grep -Fx "javafx.version=${JAVAFX_VERSION}" autopo-app/target/assembled/runtime/lib/javafx.properties
       - name: Release
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:

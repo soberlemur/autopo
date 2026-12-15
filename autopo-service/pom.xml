@@ -31,6 +31,10 @@
 
     <dependencies>
         <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+        </dependency>
+        <dependency>
             <groupId>ooo.autopo</groupId>
             <artifactId>autopo-model</artifactId>
             <version>${project.version}</version>
@@ -71,21 +75,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
-    <profiles>
-        <profile>
-            <id>ci-service</id>
-            <activation>
-                <property>
-                    <name>!env.CI</name>
-                </property>
-            </activation>
-            <dependencies>
-                <dependency>
-                    <groupId>org.openjfx</groupId>
-                    <artifactId>javafx-graphics</artifactId>
-                </dependency>
-            </dependencies>
-        </profile>
-    </profiles>
 </project>

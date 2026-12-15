@@ -33,6 +33,10 @@
 
     <dependencies>
         <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-controls</artifactId>
+        </dependency>
+        <dependency>
             <groupId>ooo.autopo</groupId>
             <artifactId>autopo-model</artifactId>
             <version>${project.version}</version>
@@ -50,22 +54,5 @@
             <artifactId>langchain4j-open-ai</artifactId>
         </dependency>
     </dependencies>
-
-    <profiles>
-        <profile>
-            <id>ci-openai</id>
-            <activation>
-                <property>
-                    <name>!env.CI</name>
-                </property>
-            </activation>
-            <dependencies>
-                <dependency>
-                    <groupId>org.openjfx</groupId>
-                    <artifactId>javafx-controls</artifactId>
-                </dependency>
-            </dependencies>
-        </profile>
-    </profiles>
 
 </project>
