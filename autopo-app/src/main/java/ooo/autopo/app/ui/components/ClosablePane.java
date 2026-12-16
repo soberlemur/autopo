@@ -19,17 +19,24 @@ package ooo.autopo.app.ui.components;
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+import atlantafx.base.theme.Tweaks;
 import javafx.scene.Node;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.BorderPane;
 
 /**
+ * Pane with a close button and a scrollable content, so that the content is always reachable regardless of the window size
+ *
  * @author Andrea Vacondio
  */
 public class ClosablePane extends BorderPane implements NotClosable {
 
     public ClosablePane(Node toClose) {
         this.setTop(new ToolBar(new CloseOverlayButton()));
-        this.setCenter(toClose);
+        var scroll = new ScrollPane(toClose);
+        scroll.getStyleClass().add(Tweaks.EDGE_TO_EDGE);
+        scroll.setFitToWidth(true);
+        this.setCenter(scroll);
     }
 }
