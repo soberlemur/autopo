@@ -49,7 +49,8 @@ jobs:
         run: |
           version=$(mvn help:evaluate -Dexpression=javafx.version -q -DforceStdout --batch-mode)
           curl -fsSL -o javafx-jmods.zip "https://download2.gluonhq.com/openjfx/${version}/openjfx-${version}_${JAVAFX_PLATFORM}_bin-jmods.zip"
-          unzip -q javafx-jmods.zip
+          # unzip is not available on the Windows runner, jar comes with the JDK
+          jar xf javafx-jmods.zip
           echo "JAVAFX_VERSION=${version}" >> "$GITHUB_ENV"
           echo "PATH_TO_FX_MODS=${GITHUB_WORKSPACE}/javafx-jmods-${version}" >> "$GITHUB_ENV"
 
